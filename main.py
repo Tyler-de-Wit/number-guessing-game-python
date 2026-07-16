@@ -33,6 +33,8 @@ class NumberGuessingGame:
             return False
 
     def handleConfigChange(self):
+        """Take user input on new min and max numbers and overwrite the default attributes with these new values"""
+
         while True:
 
             # Get custom min number cast it to an int and overwrite the default attribute

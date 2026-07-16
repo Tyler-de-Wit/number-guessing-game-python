@@ -44,13 +44,15 @@ class NumberGuessingGame:
         # Handle config change
         if userConfig == "config":
 
-            # Get custom min number
+            # Get custom min number cast it to an int and overwrite the default attribute
             minNumber = input("What minimum number would you like: ")
             minNumber = int(minNumber)
+            self.minNumber = minNumber
 
-            # Get custom max number
+            # Get custom max number cast it to an int and overwrite the default attribute
             maxNumber = input("What maximum number would you like: ")
             maxNumber = int(maxNumber)
+            self.maxNumber = maxNumber
 
             # Overwrite the number set by the default parameters
             self.number = random.randint(minNumber, maxNumber)

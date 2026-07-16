@@ -1,7 +1,7 @@
 import random
 
 
-# User has to guess the random number between the min and max number parameters
+# User has to guess the random number between the default or the custom config min and max number parameters
 class NumberGuessingGame:
     def __init__(self, min=1, max=10):
         """Initiate the object's attributes"""
@@ -32,6 +32,36 @@ class NumberGuessingGame:
         else:
             return False
 
+    def handleConfigChange(self):
+        while True:
+
+            # Get custom min number cast it to an int and overwrite the default attribute
+            minNumber = input("What minimum number would you like: ")
+            try:
+                minNumber = int(minNumber)
+            except ValueError:
+                print("Error: The minimum number must be a number")
+                continue
+            else:
+                self.minNumber = minNumber
+                break
+
+        while True:
+
+            # Get custom max number cast it to an int and overwrite the default attribute
+            maxNumber = input("What maximum number would you like: ")
+            try:
+                maxNumber = int(maxNumber)
+            except ValueError:
+                print("Error: The maximum number must be a number")
+                continue
+            else:
+                self.maxNumber = maxNumber
+                break
+
+        # Overwrite the number set by the default parameters
+        self.number = random.randint(minNumber, maxNumber)
+
     def main(self):
         """Main loop for the game"""
 
@@ -43,34 +73,7 @@ class NumberGuessingGame:
 
         # Handle config change
         if userConfig == "config":
-            while True:
-
-                # Get custom min number cast it to an int and overwrite the default attribute
-                minNumber = input("What minimum number would you like: ")
-                try:
-                    minNumber = int(minNumber)
-                except ValueError:
-                    print("Error: The minimum number must be a number")
-                    continue
-                else:
-                    self.minNumber = minNumber
-                    break
-
-            while True:
-
-                # Get custom max number cast it to an int and overwrite the default attribute
-                maxNumber = input("What maximum number would you like: ")
-                try:
-                    maxNumber = int(maxNumber)
-                except ValueError:
-                    print("Error: The maximum number must be a number")
-                    continue
-                else:
-                    self.maxNumber = maxNumber
-                    break
-
-            # Overwrite the number set by the default parameters
-            self.number = random.randint(minNumber, maxNumber)
+            self.handleConfigChange()
 
         # Get user's guess, validate the guess and provide a result message
         while True:

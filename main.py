@@ -43,16 +43,31 @@ class NumberGuessingGame:
 
         # Handle config change
         if userConfig == "config":
+            while True:
 
-            # Get custom min number cast it to an int and overwrite the default attribute
-            minNumber = input("What minimum number would you like: ")
-            minNumber = int(minNumber)
-            self.minNumber = minNumber
+                # Get custom min number cast it to an int and overwrite the default attribute
+                minNumber = input("What minimum number would you like: ")
+                try:
+                    minNumber = int(minNumber)
+                except ValueError:
+                    print("Error: The minimum number must be a number")
+                    continue
+                else:
+                    self.minNumber = minNumber
+                    break
 
-            # Get custom max number cast it to an int and overwrite the default attribute
-            maxNumber = input("What maximum number would you like: ")
-            maxNumber = int(maxNumber)
-            self.maxNumber = maxNumber
+            while True:
+
+                # Get custom max number cast it to an int and overwrite the default attribute
+                maxNumber = input("What maximum number would you like: ")
+                try:
+                    maxNumber = int(maxNumber)
+                except ValueError:
+                    print("Error: The maximum number must be a number")
+                    continue
+                else:
+                    self.maxNumber = maxNumber
+                    break
 
             # Overwrite the number set by the default parameters
             self.number = random.randint(minNumber, maxNumber)

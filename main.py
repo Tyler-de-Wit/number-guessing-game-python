@@ -10,7 +10,10 @@ class NumberGuessingGame:
     def outputNumber(self):
         print(self.number)
 
+    def getUserInput(self):
+        return input(f"Guess a number between {self.minNumber} and {self.maxNumber}: ")
+
 
 game1 = NumberGuessingGame(1, 5)
 
-game1.outputNumber()
+print(game1.getUserInput())

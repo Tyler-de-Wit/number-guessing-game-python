@@ -3,7 +3,7 @@ import random
 
 # User has to guess the random number between the min and max number parameters
 class NumberGuessingGame:
-    def __init__(self, min, max):
+    def __init__(self, min=1, max=10):
         """Initiate the object's attributes"""
 
         self.minNumber = min
@@ -35,6 +35,27 @@ class NumberGuessingGame:
     def main(self):
         """Main loop for the game"""
 
+        # Welcome user to game and prompt for a config change
+        print("Welcome to number guessing game!")
+        userConfig = input(
+            "Press 'Enter' to continue or type 'config' to customise the min and max number: "
+        )
+
+        # Handle config change
+        if userConfig == "config":
+
+            # Get custom min number
+            minNumber = input("What minimum number would you like: ")
+            minNumber = int(minNumber)
+
+            # Get custom max number
+            maxNumber = input("What maximum number would you like: ")
+            maxNumber = int(maxNumber)
+
+            # Overwrite the number set by the default parameters
+            self.number = random.randint(minNumber, maxNumber)
+
+        # Get user's guess, validate the guess and provide a result message
         while True:
             self.getUserInput()
             if self.handleUserInput() == True:
@@ -45,5 +66,5 @@ class NumberGuessingGame:
                 continue
 
 
-game1 = NumberGuessingGame(1, 5)
+game1 = NumberGuessingGame()
 game1.main()

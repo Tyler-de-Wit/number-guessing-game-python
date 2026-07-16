@@ -28,9 +28,18 @@ class NumberGuessingGame:
         else:
             return False
 
+    def main(self):
+        """Main loop for the game"""
+
+        while True:
+            self.getUserInput()
+            if self.handleUserInput() == True:
+                print("Congratulations you guessed the number correctly!")
+                break
+            else:
+                print("Your guess was incorrect")
+                continue
+
 
 game1 = NumberGuessingGame(1, 5)
-
-game1.outputNumber()
-game1.getUserInput()
-print(game1.handleUserInput())
+game1.main()
